@@ -15,7 +15,7 @@ activation hook of that scheme; revert() puts back the baseline's weights (the s
 Boundary cache. capture() runs one full forward and keeps, on the CPU, the hidden states entering the chosen decoder
 layers and the keyword arguments the language model received. resume() runs the language model from one of those layer
 inputs with the layers below it skipped; with nothing below the boundary changed, the final hidden states equal a full
-forward's (tests/test_upgrade.py).
+forward's (tests/test_model.py).
 """
 
 from pathlib import Path

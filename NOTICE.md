@@ -31,11 +31,22 @@ being quantized.
 | [Salesforce/xlam-function-calling-60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k) | tools | CC-BY-4.0; you must accept its terms |
 | [NousResearch/hermes-function-calling-v1](https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1) | tools | Apache-2.0 |
 
-## Benchmarks (stages 1 and 14)
+## Benchmarks and overlap checks (stages 1, 2 and 14)
 
-[MMMU](https://mmmu-benchmark.github.io/), [MMStar](https://github.com/MMStar-Benchmark/MMStar),
-[OCRBench](https://github.com/Yuliang-Liu/MultimodalOCR), [RealWorldQA](https://x.ai/news/grok-1.5v) and the AIME 2024 and
-2025 problems. `reference/benchmark_runs.csv` holds only item numbers and whether an answer was right.
+Stages 1 and 14 ask the benchmark questions. Stage 2 also downloads every set below to check that no calibration prompt or
+image overlaps it; none of them is used for calibration.
+
+| Dataset | Used for | Licence |
+|---|---|---|
+| [MMMU](https://huggingface.co/datasets/MMMU/MMMU) | benchmark | Apache-2.0 |
+| [MMStar](https://github.com/MMStar-Benchmark/MMStar) | benchmark | none stated |
+| [OCRBench](https://github.com/Yuliang-Liu/MultimodalOCR) | benchmark | MIT for its repository; none stated on the dataset's page |
+| [RealWorldQA](https://x.ai/news/grok-1.5v) | benchmark | CC-BY-ND-4.0 by its publisher, xAI; the copy that the scripts download says CC-BY-4.0 |
+| [AIME 2024](https://huggingface.co/datasets/math-ai/aime24) and [AIME 2025](https://huggingface.co/datasets/math-ai/aime25) | benchmark | Apache-2.0 |
+| [LongBench-v2](https://huggingface.co/datasets/zai-org/LongBench-v2) | overlap check only | Apache-2.0 |
+| [ChartQA](https://huggingface.co/datasets/HuggingFaceM4/ChartQA) | overlap check only | GPL-3.0 |
+
+`reference/benchmark_runs.csv` holds only item numbers and whether an answer was right.
 
 ## Software the pipeline builds on
 

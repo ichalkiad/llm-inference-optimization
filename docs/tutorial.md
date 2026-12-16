@@ -137,7 +137,7 @@ Many quantization algorithms require the range of the activations of the model t
    reasoning/maths/code, long context, documents, photos, charts and maths in images, multilingual, tool calling.
 2. The `application` stratum holds prompts of the application the model will serve, and it weighs the most. Ours are private:
    use your own here (see [examples/application](../examples/application/README.md)).
-3. Compliant data collection: datasets were selected under a licence policy (commercial use; non-commercial and share-alike).
+3. Compliant data collection: datasets were selected under a licence policy (commercial use required; non-commercial and share-alike data excluded).
 4. Using the data points' prompts and images, the datasets' actual target responses were discarded and every response was instead generated with
    Qwen3.8-27B BF16 (the target model) with thinking on and greedy decoding. The model must be calibrated and scored on
    its own output and activation ranges.

@@ -1,0 +1,23 @@
+# Your application: the requests the model will serve. Replace every number and the prompt file with your own.
+# The values below are the ones the tutorial was measured with: two kinds of request with prompts of about 8K and 22K
+# tokens, in equal shares, answered with thinking on.
+
+context_tokens: 32768                  # the server's --max-model-len: prompt + output
+prefill_chunk_tokens: 8192             # the server's --max-num-batched-tokens
+sampling: {temperature: 0.0}
+
+# The request mix: what the cost model (stages/06), the allocation (stages/08) and the load test (stages/12) optimize
+# and measure. Output lengths include the thinking; measure them with the BF16 model on your own prompts
+# (stages/02_calibration_data/generate_responses.py prints them).
+requests:
+  short: {share: 0.5, prompt_tokens: 8400, output_tokens: {p50: 526, p90: 2910}}
+  long: {share: 0.5, prompt_tokens: 22000, output_tokens: {p50: 806, p90: 2852}}
+
+# The prompts of the "application" stratum (stages/02): one JSON object per line. See examples/application/README.md.
+prompts: examples/application/prompts.jsonl
+
+# The load test's requests (stages/12_load): the shares of your prompts and of the image strata of stage 2. Image requests
+# start with the instructions your prompts share, if they share any.
+load_test:
+  mix: {application: 0.70, documents: 0.15, visual_reasoning: 0.105, photos: 0.045}
+  requests: 400

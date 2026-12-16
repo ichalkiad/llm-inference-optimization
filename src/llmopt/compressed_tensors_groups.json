@@ -1,0 +1,101 @@
+{
+ "fp8_block": {
+  "format": "float-quantized",
+  "input_activations": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": true,
+   "group_size": 128,
+   "num_bits": 8,
+   "observer": null,
+   "observer_kwargs": {},
+   "scale_dtype": null,
+   "strategy": "group",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  },
+  "output_activations": null,
+  "weights": {
+   "actorder": null,
+   "block_structure": [
+    128,
+    128
+   ],
+   "dynamic": false,
+   "group_size": null,
+   "num_bits": 8,
+   "observer": "memoryless_minmax",
+   "observer_kwargs": {},
+   "scale_dtype": null,
+   "strategy": "block",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  }
+ },
+ "nvfp4": {
+  "format": "nvfp4-pack-quantized",
+  "input_activations": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": "local",
+   "group_size": 16,
+   "num_bits": 4,
+   "observer": "static_minmax",
+   "observer_kwargs": {},
+   "scale_dtype": "torch.float8_e4m3fn",
+   "strategy": "tensor_group",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  },
+  "output_activations": null,
+  "weights": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": false,
+   "group_size": 16,
+   "num_bits": 4,
+   "observer": "memoryless_minmax",
+   "observer_kwargs": {},
+   "scale_dtype": "torch.float8_e4m3fn",
+   "strategy": "tensor_group",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  }
+ },
+ "fp8_channel": {
+  "format": "float-quantized",
+  "input_activations": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": true,
+   "group_size": null,
+   "num_bits": 8,
+   "observer": null,
+   "observer_kwargs": {},
+   "scale_dtype": null,
+   "strategy": "token",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  },
+  "output_activations": null,
+  "weights": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": false,
+   "group_size": null,
+   "num_bits": 8,
+   "observer": "memoryless_minmax",
+   "observer_kwargs": {},
+   "scale_dtype": null,
+   "strategy": "channel",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  }
+ }
+}

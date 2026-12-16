@@ -1,0 +1,29 @@
+{
+  "model": "B* (every decoder unit in NVFP4), one request at a time, no speculation",
+  "cases": {
+    "short:526": {
+      "ttft_s": 0.55905,
+      "tpot_ms": 13.211,
+      "e2e_s": 7.49515,
+      "output_tokens": 526
+    },
+    "short:2910": {
+      "ttft_s": 0.56265,
+      "tpot_ms": 13.2845,
+      "e2e_s": 39.20745,
+      "output_tokens": 2910
+    },
+    "long:806": {
+      "ttft_s": 1.68995,
+      "tpot_ms": 13.751,
+      "e2e_s": 12.7597,
+      "output_tokens": 806
+    },
+    "long:2852": {
+      "ttft_s": 1.6862,
+      "tpot_ms": 13.802,
+      "e2e_s": 41.03625,
+      "output_tokens": 2852
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# NVFP4 on one block type at a time, then on all: where does the damage come from?
+name: block_types
+configs:
+  - {name: mlp, set: [{block: mlp, scheme: nvfp4}]}
+  - {name: full_attention, set: [{block: full_attention, scheme: nvfp4}]}
+  - {name: gated_deltanet, set: [{block: gdn, leaf: [in_proj_qkvz, out_proj], scheme: nvfp4}]}
+  - {name: gated_deltanet_with_ba, set: [{block: gdn, scheme: nvfp4}]}
+  - {name: lm_head, set: [{block: lm_head, scheme: nvfp4}]}
+  - {name: decoder, set: [{base: all_decoder_nvfp4}]}
+  - {name: decoder_and_lm_head, set: [{base: all_decoder_nvfp4}, {block: lm_head, scheme: nvfp4}]}

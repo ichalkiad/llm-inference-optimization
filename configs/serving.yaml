@@ -1,0 +1,34 @@
+# Server settings (python -m llmopt.serving.launch). Keys are vLLM's own option names; a mapping is passed as JSON,
+# true as a bare flag. Options given on the command line win.
+
+common:
+  gpu-memory-utilization: 0.85
+  max-model-len: 32768                 # prompt + output
+  max-num-batched-tokens: 8192         # prefill chunk
+  reasoning-parser: qwen3
+
+profiles:
+  # Stages 1-9: to compare models. No speculation and the same BF16 KV cache for every model, so that only the weights
+  # and activations differ.
+  evaluation:
+    max-model-len: 16384
+    kv-cache-dtype: bfloat16
+
+  # Stages 10-14: the serving configuration the tutorial arrives at.
+  final:
+    max-num-seqs: 40
+    attention-backend: FLASHINFER
+    speculative-config: {method: mtp, num_speculative_tokens: 4}
+
+  # Stage 15, opt-in, recommended under load: +28% output tokens/s at 32 concurrent requests. The 12-split patch only
+  # changes how FlashInfer's decode attention is divided over the GPU. The BF16 recurrent state changes the numerics:
+  # run your quality gate with it before you use it.
+  under_load:
+    max-num-seqs: 40
+    attention-backend: FLASHINFER
+    speculative-config: {method: mtp, num_speculative_tokens: 4}
+    mamba-ssm-cache-dtype: bfloat16
+    environment: {LLMOPT_XQA_SPLIT: "fixed:12"}
+
+# The recommended sampling of the tutorial's load tests and long-reasoning check (stages 12 and 14).
+sampling: {temperature: 0.7, top_p: 0.95, top_k: 20}

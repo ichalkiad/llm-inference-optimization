@@ -1,0 +1,16 @@
+# When a quantized model counts as equivalent to the BF16 model (stages/01_evaluation/gate.py). Both must hold.
+# Decide this before you quantize, and check it with two BF16 runs: the gate must pass BF16 against itself.
+
+# 1. All tasks pooled: the 90% interval of the paired difference lies within +-margin (two one-sided tests at 5%).
+pooled_margin_pp: 1.0
+
+# 2. Each task alone: the lower end of its 90% interval is above -floor, so that no task hides a large loss. A floor of
+#    2 pp would fail a model identical to BF16 about 30% of the time at these item counts; 3 pp about 2%.
+tasks:
+  mmmu: {floor_pp: 3.0}
+  mmstar: {floor_pp: 3.0}
+  ocrbench: {floor_pp: 3.0}
+  realworldqa: {floor_pp: 3.0}
+
+# Reported, never gating: 30 items each, so one item is 3.3 pp.
+report_only: [aime24, aime25]

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The pipeline's data, results and checkpoints (configs/paths.yaml)
+/workspace/
+/.cache/

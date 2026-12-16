@@ -1,0 +1,6 @@
+# Where the pipeline reads and writes, relative to the repository folder. Override one with an environment variable:
+# LLMOPT_DATA, LLMOPT_REFERENCES, LLMOPT_RESULTS, LLMOPT_CHECKPOINTS.
+data: workspace/data                  # calibration and scoring records, images
+references: workspace/bf16_topk       # the BF16 model's top-128 log-probabilities per scoring record
+results: workspace/results            # every measurement
+checkpoints: workspace/checkpoints    # quantized checkpoints

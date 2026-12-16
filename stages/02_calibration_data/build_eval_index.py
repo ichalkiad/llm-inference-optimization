@@ -29,7 +29,8 @@ def main():
     out, images = config.path("data") / "evaluation_index", []
     out.mkdir(parents=True, exist_ok=True)
     for name, spec in config.load_config("data.yaml")["evaluations"].items():
-        rows = load_dataset(spec["id"], data_files=spec["files"], split="train")
+        rows = load_dataset(spec["id"], data_files=spec["files"], split="train",
+                            verification_mode="no_checks")      # the dataset card lists splits that are not read here
         rows = rows.select_columns(spec.get("text", []) + spec.get("images", []))
         for column in spec.get("images", []):
             rows = rows.cast_column(column, Image(decode=False))

@@ -12,7 +12,7 @@ vLLM is installed (docker/README.md). The server's output goes to the terminal a
 stages read the KV-cache size and the kernel cache file from it. Stop the server with Ctrl-C.
 
 --nsys records Nsight Systems reports: the server then waits for /start_profile and stops a capture after --nsys-steps
-engine steps (stages/13_profiling).
+engine steps (stages/13_profiling). The reports are written when the server stops.
 """
 
 import argparse

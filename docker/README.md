@@ -29,4 +29,7 @@ run llmopt-quant python3 stages/03_kl_proxy/reference.py
   outputs change in their last bits ([seed_tactics.py](../stages/13_profiling/seed_tactics.py)).
 - `--network=host` makes the server reachable at `127.0.0.1:8000`, where the client scripts look for it. The launcher
   listens on `127.0.0.1` only; `--host 0.0.0.0` opens it to the network, without authentication.
-- Profiling (`--nsys`) needs the `nsys` program in the image. If yours lacks it, install Nsight Systems on top.
+- Profiling (`--nsys`) needs the `nsys` program, which the image does not have. Mount an Nsight Systems CLI from the host and
+  put it in front of the image's path: `-v /opt/nvidia/nsight-systems-cli:/opt/nsys:ro` and
+  `-e PATH=/opt/nsys/<version>/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`.
+  Tested with version 2026.5.1.

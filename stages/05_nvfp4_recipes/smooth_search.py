@@ -7,8 +7,8 @@ the method). Build NVFP4 checkpoints from it with build.py --base.
 1. One pass over the calibration records keeps --tokens activation rows at every smoothing point, sampled uniformly
    over all positions (about 3.5 MB of host memory per token).
 2. For every point, the strength with the smallest NVFP4 output error is chosen; no smoothing is a candidate.
-3. The factors are folded into the weights. The function must not change: final hidden states are compared before and
-   after, and stages/03_kl_proxy/score_recipe.py --model <folder> can score the smoothed BF16 model.
+3. The factors are folded into the weights. The function must not change beyond BF16 rounding: check that the smoothed
+   BF16 model's KL is close to BF16's own (stages/03_kl_proxy/engine_gap.py --model <folder>).
 Writes <checkpoints>/<name>/ with smooth.json (per point: strength and errors). Its activation scales differ from the
 original model's: run stages/04_diagnosis/activation_stats.py --model <folder> --out <folder>. GPU, quantization image.
 """
@@ -105,6 +105,7 @@ def main():
     for p, reference in zip(probes, before):
         change = (hf.hidden_states(model, p).float().cpu() - reference).abs().mean() / reference.abs().mean()
         print(f"   hidden states after folding: mean relative change {float(change):.2e}")
+    print("   (BF16 rounding of the folded weights: around 0.1 is normal. The KL of the smoothed model decides)")
     save(model, source, out)
     (out / "smooth.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     config.write_record(out, "smooth_search", records=len(records), tokens=args.tokens)

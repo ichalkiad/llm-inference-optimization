@@ -5,6 +5,7 @@ common:
   gpu-memory-utilization: 0.85
   max-model-len: 32768                 # prompt + output
   max-num-batched-tokens: 8192         # prefill chunk
+  max-num-seqs: 256                    # with vLLM's default, 1024, the BF16 model does not start
   reasoning-parser: qwen3
 
 profiles:

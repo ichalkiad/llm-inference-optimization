@@ -67,7 +67,7 @@ async def main():
     parser.add_argument("--sampled", action="store_true", help="the sampling of configs/serving.yaml instead of greedy; "
                         "give every run its own --seed")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--limit", type=int, help="first N items per task (smoke test)")
+    parser.add_argument("--limit", type=int, help="N items per task, spread evenly (smoke test)")
     args = parser.parse_args()
     out = config.path("results") / "eval" / args.name
     out.mkdir(parents=True, exist_ok=True)

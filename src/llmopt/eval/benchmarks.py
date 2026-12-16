@@ -101,17 +101,20 @@ def aime(row, index, year):
 
 
 def load(task, limit=None):
-    """The items of a benchmark, in dataset order. Images are decoded only when an item is used."""
+    """The items of a benchmark, in dataset order; `limit` takes that many, spread evenly, because the first ones are
+    not typical (MMStar's first 20 are much harder). Images are decoded only when an item is used."""
     from datasets import Image, load_dataset
     repository, files = DATASETS[task]
-    rows = load_dataset(repository, data_files=files, split="train")
+    rows = load_dataset(repository, data_files=files, split="train",
+                        verification_mode="no_checks")          # the dataset card lists splits that are not read here
     for name, feature in rows.features.items():
         if isinstance(feature, Image):
             rows = rows.cast_column(name, Image(decode=False))
     build = {"mmmu": lambda r, i: mmmu(r), "mmstar": lambda r, i: mmstar(r), "ocrbench": ocrbench,
              "realworldqa": realworldqa, "aime24": lambda r, i: aime(r, i, 24),
              "aime25": lambda r, i: aime(r, i, 25)}[task]
-    for index in range(min(limit or len(rows), len(rows))):
+    count = min(limit or len(rows), len(rows))
+    for index in (i * len(rows) // count for i in range(count)):
         yield build(rows[index], index)
 
 

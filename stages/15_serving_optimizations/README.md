@@ -18,6 +18,9 @@ python -m llmopt.serving.launch --model my_model_fp8_draft --profile under_load
 
 - **The BF16 state costs some accuracy.** On its own it failed the tutorial's gate over five runs (−0.69 pp [−1.10, −0.27]). Run
   your gate with it before you use it.
+- **The split needs a shared prompt prefix to pay off under load.** The tutorial's requests share about 8K tokens of instructions,
+  which the GPU keeps in its cache. Without a shared prefix, 32 long requests are limited by memory bandwidth and one piece was
+  as fast as 12. Give the length of your shared instructions with `split_bench.py --prefix-tokens`.
 - To go back, serve with `--profile final`.
 - The split is a patch of one FlashInfer function
   ([llmopt_xqa_split.py](../../src/llmopt/serving/site/llmopt_xqa_split.py)), tested with FlashInfer 0.6.18. After an upgrade,

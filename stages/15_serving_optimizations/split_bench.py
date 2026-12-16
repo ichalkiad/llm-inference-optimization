@@ -2,7 +2,7 @@
 Times FlashInfer's decode attention kernel against the number of pieces each request's KV sequence is cut into.
 
   python stages/15_serving_optimizations/split_bench.py
-  python stages/15_serving_optimizations/split_bench.py --batches 8 32 --drafts 4
+  python stages/15_serving_optimizations/split_bench.py --prefix-tokens 8000       your shared instructions, in tokens
 
 FlashInfer's rule gives few pieces at high concurrency, so part of the GPU idles (llmopt/serving/site/llmopt_xqa_split.py
 explains it). This finds the count to put into LLMOPT_XQA_SPLIT for your model, sequence lengths and GPU.
@@ -91,7 +91,8 @@ def main():
     parser.add_argument("--batches", type=int, nargs="*", default=[1, 2, 4, 8, 16, 24, 32, 40])
     parser.add_argument("--splits", type=int, nargs="*", default=[1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 47])
     parser.add_argument("--drafts", type=int, default=4)
-    parser.add_argument("--prefix-tokens", type=int, default=0, help="length of the prompt prefix all requests share")
+    parser.add_argument("--prefix-tokens", type=int, default=0, help="length of the prompt prefix all requests share "
+                        "(about 8000 in the tutorial); it decides how much more pieces help under load")
     parser.add_argument("--draws", type=int, default=3, help="random sets of sequence lengths")
     args = parser.parse_args()
     from vllm.v1.attention.backends.flashinfer import _make_xqa_draft_block_mask

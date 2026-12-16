@@ -7,6 +7,7 @@ Reads a profiler trace of the server under load, and puts the draft layer in FP8
 ```bash
 python -m llmopt.serving.launch --model my_model_quantized --profile final --nsys     # its own terminal
 python stages/12_load/load_test.py --name profile --concurrency 32 --profile-after 60
+# stop the server with Ctrl-C: it writes the report when it ends
 python stages/13_profiling/step_inventory.py workspace/results/server/<report>.nsys-rep
 
 python stages/13_profiling/quantize_draft_layer.py --source my_model_quantized --name my_model_fp8_draft

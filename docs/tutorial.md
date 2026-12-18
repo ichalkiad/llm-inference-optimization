@@ -41,7 +41,7 @@ Taking this into account, an evaluation framework had to be carefully designed, 
 | 11. Cache precisions | Can the KV cache and recurrent state use fewer bytes? | Their quality cost and memory gain; neither adopted at this stage (the BF16 state returns in Stage 15, recommended under load) |
 | 12. Under load | How fast at many requests at once, and how much traffic can it take? | Throughput and latency per band; request limit 40 |
 | 13. Profiling and the draft layer | Where does a step's time go, and can the draft layer be quantized? | Bottlenecks per load; fusion not pursued; RC2 (FP8 draft layer) |
-| 14. Final checks (AIME) | Does it hold on long reasoning, and what ships? | The `final` profile of [serving.yaml](../configs/serving.yaml) |
+| 14. Final checks (AIME) | Does it hold on long reasoning, and what goes to production? | The `final` profile of [serving.yaml](../configs/serving.yaml) |
 | 15. Serving optimizations | What holds back a loaded step, and can it be removed? | Two opt-in changes recommended under load, +28% output at 32 requests; what to try next |
 
 The decision rule, fixed before any recipe was tried: **the final recipe is the fastest configuration that passes the
@@ -689,11 +689,6 @@ The configuration of Stage 14 was chosen from the settings vLLM offers. The prof
 
 **Status.** Production still runs the configuration of Stage 14. The configuration recommended under load, and the baseline for further work, is RC2 with the 12-split and the BF16 state on the CUDA 12.9 image. It stays opt-in: its single run passes the ±1 pp gate, but the BF16 state on its own does not. To enable it, start the server with the `under_load` profile (`python -m llmopt.serving.launch --model <checkpoint> --profile under_load`), which sets `LLMOPT_XQA_SPLIT=fixed:12` and `--mamba-ssm-cache-dtype bfloat16`. To go back, use the `final` profile.
 
-**What comes next.** Three items, each followed by a load test at 32-128 concurrent requests:
-
-1. *Write fewer GDN states:* keep one state per request and recompute the accepted tokens from it, i.e. 1 read and 1 write per step instead of 1 and 5. Estimated saving: 12% of a step at 32 requests. It can also free cache memory, since each request now holds 6 copies of its state (Figure T4b).
-2. *GEMM tiles for the 5,120-wide projections* (Stage 13): FlashInfer already has tiles that would fill the GPU, but its startup timing does not choose them. We suspect that it times each variant with the weights already in the GPU's L2 cache, while in production they come from DRAM.
-3. *SageAttention3*, attention computed in NVFP4: FlashInfer has such a kernel, but it does not fit this model as it is, so only a short test is planned.
 
 **For a new model.**
 
@@ -736,7 +731,7 @@ The order matters: each step produces what the next one needs.
 
 ---
 
-## Pitfalls we hit
+## Pitfalls encountered
 
 | Pitfall | Symptom | Fix |
 |---|---|---|

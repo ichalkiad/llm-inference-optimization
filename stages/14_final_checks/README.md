@@ -1,6 +1,6 @@
 # Stage 14: Final checks
 
-**Does the model hold up on long reasoning, and what ships?**
+**Does the model hold up on long reasoning, and what goes to production?**
 
 AIME with sampling and the full context, several passes per problem, with the server set up as it will run.
 

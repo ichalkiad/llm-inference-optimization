@@ -5,12 +5,9 @@ two parts:
 
 - **[The tutorial](docs/tutorial.md)** follows one project from start to finish: Qwen3.8-27B, a vision-language model with
   hybrid attention, on one NVIDIA RTX PRO 6000 Blackwell GPU with vLLM.
-- **[The pipeline](stages)** is the code of each step, for you to run with your model and your prompts.
+- **[The pipeline](stages)** is the code of each step, to run with a new model and custom prompts.
 
-The main idea: decide first how you will recognize a model that is "as good as the original", then take the fastest
-configuration that passes.
-
-## What came out of it
+## Outcome
 
 | | Original (BF16) | Quantized | Quantized, tuned for load (opt-in) |
 |---|---|---|---|
@@ -62,7 +59,7 @@ python -m llmopt.plots load reference/load_tests.csv --by mtp_k \
 | [11. Cache precision](stages/11_cache_precision/README.md) | Can the caches use fewer bytes? |
 | [12. Load](stages/12_load/README.md) | How fast is it with many requests at once? |
 | [13. Profiling](stages/13_profiling/README.md) | Where does the time of a loaded step go? |
-| [14. Final checks](stages/14_final_checks/README.md) | Does it hold up on long reasoning, and what ships? |
+| [14. Final checks](stages/14_final_checks/README.md) | Does it hold up on long reasoning, and what goes to production? |
 | [15. Serving optimizations](stages/15_serving_optimizations/README.md) | What holds back a loaded step? |
 
 Stages 1 to 9 find and build the recipe. Stages 10 to 15 tune the server, and also work with a checkpoint you already have.

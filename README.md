@@ -91,7 +91,7 @@ Stages 1 to 9 find and build the recipe. Stages 10 to 15 tune the server, and al
 
 The gate (stage 1), the data pipeline (2) and the load test (12) do not depend on the architecture.
 
-## Good to know
+## Notes
 
 - The tutorial's scores come from lmms-eval and lm-eval, and its load tests from GuideLLM 0.8.1. The scripts here are new,
   smaller replacements, so your numbers can differ slightly.
